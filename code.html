@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hive Realty | Agent Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#bb0023",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fa",
+                    "hive-yellow": "#FDB813",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed": "#ffdad8",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-fixed": "#e5e2e1",
+                    "primary": "#7c5800",
+                    "on-primary-fixed-variant": "#5e4200",
+                    "inverse-primary": "#ffbb1e",
+                    "primary-container": "#fdb813",
+                    "muted-gray": "#6C757D",
+                    "on-surface": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary-fixed": "#271900",
+                    "inverse-on-surface": "#f0f1f2",
+                    "background": "#f8f9fa",
+                    "tertiary": "#5f5e5e",
+                    "outline-variant": "#d5c4ac",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#837560",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#6b4b00",
+                    "on-secondary-fixed-variant": "#930019",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "primary-fixed": "#ffdea7",
+                    "on-surface-variant": "#504533",
+                    "secondary-fixed-dim": "#ffb3b0",
+                    "on-tertiary-container": "#515050",
+                    "ink-black": "#121212",
+                    "error": "#ba1a1a",
+                    "impact-red": "#EF3340",
+                    "surface-container": "#edeeef",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-container": "#c6c3c3",
+                    "secondary-container": "#e02737",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "canvas-white": "#FFFFFF",
+                    "primary-fixed-dim": "#ffbb1e",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#7c5800",
+                    "on-secondary-fixed": "#410006"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "container-max": "1200px",
+                    "lg": "48px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-xs": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-xs": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d9dadb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar (Authority: JSON & Design System) -->
+<aside class="h-screen w-64 flex flex-col fixed left-0 top-0 bg-surface-container-low dark:bg-ink-black z-50">
+<div class="flex flex-col h-full p-md space-y-base">
+<!-- Brand Header -->
+<div class="mb-lg px-xs">
+<h1 class="font-headline-md text-headline-md font-extrabold text-ink-black dark:text-hive-yellow">Hive Realty</h1>
+<p class="font-label-sm text-label-sm text-muted-gray">Agent Portal</p>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 space-y-xs overflow-y-auto custom-scrollbar">
+<!-- Overview (Active) -->
+<a class="flex items-center gap-sm px-sm py-base bg-primary-container text-on-primary-container font-semibold rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Overview</span>
+</a>
+<!-- My Listings -->
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home_work">home_work</span>
+<span class="font-label-sm text-label-sm">My Listings</span>
+</a>
+<!-- Leads -->
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Leads</span>
+</a>
+<!-- Calendar -->
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">Calendar</span>
+</a>
+<!-- Performance -->
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg duration-200 ease-in-out transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Performance</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="pt-md">
+<button class="w-full bg-hive-yellow text-ink-black font-label-sm text-label-sm py-sm rounded-lg font-bold shadow-sm hover:brightness-95 active:scale-95 transition-all">
+                    New Listing
+                </button>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-base border-t border-surface-variant space-y-xs">
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar (Authority: JSON & Design System) -->
+<header class="w-full sticky top-0 z-40 shadow-sm bg-surface dark:bg-surface-container flex justify-between items-center px-md py-sm">
+<div class="flex items-center gap-md">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-muted-gray">search</span>
+<input class="w-full h-[40px] pl-lg pr-sm bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-hive-yellow font-body-md text-body-md" placeholder="Search properties or leads..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm text-muted-gray">
+<button class="p-xs hover:bg-surface-variant rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-variant rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+<div class="h-8 w-px bg-surface-variant"></div>
+<div class="flex items-center gap-sm cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="font-label-sm text-label-sm font-bold leading-tight">Sarah Thompson</p>
+<p class="font-label-xs text-label-xs text-muted-gray leading-tight">Senior Agent</p>
+</div>
+<img alt="Agent Profile" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm group-hover:border-hive-yellow transition-all" data-alt="A professional headshot of a female real estate agent with a warm, confident smile. She is wearing a modern charcoal blazer over a crisp white shirt. The background is a blurred, high-end architectural interior with soft, natural lighting that emphasizes a clean and trustworthy professional aesthetic. The image uses a natural color palette with neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4Kc2tPc32JtmpP_XwY7BAr9EbRPDUWW-WhgRVo9hAPuPCyaPhnSmvTdtaH1lxkw16WGMiJGWd0JYCEjKLD0_3LBEkeN40lz6q3I_KitgvqRwuyuifk0xlgc7l6Bedk1LDwJP5tlHVDwn5-Ml7YCRm-4x8TO7Nk6ll9v6oWKgkEBSrQBEhDbUAqRqxLTm7i0tYVNEuJP87OMsHVsDZ5rX1ZyQ5vU0MmuEzHVAO_yIZFjylRvMNQWg4qt-aW4mzswV3Qp4roPXty1V-"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<section class="p-md lg:p-lg space-y-lg max-w-[1400px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-ink-black">Dashboard Overview</h2>
+<p class="font-body-md text-body-md text-muted-gray">Welcome back, Sarah. Here is your agency activity for today.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-ink-black text-canvas-white font-label-sm text-label-sm px-md py-sm rounded-lg flex items-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Performance Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Metric 1 -->
+<div class="bg-canvas-white p-md rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] border border-surface-container-low transition-transform hover:translate-y-[-4px]">
+<div class="flex justify-between items-start mb-base">
+<div class="w-10 h-10 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="house">house</span>
+</div>
+<span class="font-label-xs text-label-xs text-green-600 bg-green-50 px-xs py-[2px] rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-muted-gray mb-xs">Total Active Listings</p>
+<h3 class="font-headline-md text-headline-md">12</h3>
+</div>
+<!-- Metric 2 -->
+<div class="bg-canvas-white p-md rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] border border-surface-container-low transition-transform hover:translate-y-[-4px]">
+<div class="flex justify-between items-start mb-base">
+<div class="w-10 h-10 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+</div>
+<span class="font-label-xs text-label-xs text-green-600 bg-green-50 px-xs py-[2px] rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-muted-gray mb-xs">Total Views</p>
+<h3 class="font-headline-md text-headline-md">4.2k</h3>
+</div>
+<!-- Metric 3 -->
+<div class="bg-canvas-white p-md rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] border border-surface-container-low transition-transform hover:translate-y-[-4px]">
+<div class="flex justify-between items-start mb-base">
+<div class="w-10 h-10 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="person_search">person_search</span>
+</div>
+<span class="font-label-xs text-label-xs text-impact-red bg-red-50 px-xs py-[2px] rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> -2%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-muted-gray mb-xs">New Leads</p>
+<h3 class="font-headline-md text-headline-md">28</h3>
+</div>
+<!-- Metric 4 -->
+<div class="bg-canvas-white p-md rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] border border-surface-container-low transition-transform hover:translate-y-[-4px]">
+<div class="flex justify-between items-start mb-base">
+<div class="w-10 h-10 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+</div>
+<span class="font-label-xs text-label-xs text-green-600 bg-green-50 px-xs py-[2px] rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +3%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-muted-gray mb-xs">Avg. Days on Market</p>
+<h3 class="font-headline-md text-headline-md">18</h3>
+</div>
+</div>
+<!-- Dashboard Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md items-start">
+<!-- Active Listings Table (Main Content Column) -->
+<div class="lg:col-span-2 bg-canvas-white rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] overflow-hidden">
+<div class="p-md border-b border-surface-variant flex justify-between items-center">
+<h4 class="font-label-sm text-label-sm font-bold">Active Listings Management</h4>
+<div class="flex gap-base">
+<button class="p-xs text-muted-gray hover:text-ink-black"><span class="material-symbols-outlined" data-icon="filter_list">filter_list</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-md font-label-xs text-label-xs text-muted-gray uppercase tracking-wider">Property Name</th>
+<th class="p-md font-label-xs text-label-xs text-muted-gray uppercase tracking-wider">Price</th>
+<th class="p-md font-label-xs text-label-xs text-muted-gray uppercase tracking-wider">Status</th>
+<th class="p-md font-label-xs text-label-xs text-muted-gray uppercase tracking-wider">Engagement</th>
+<th class="p-md font-label-xs text-label-xs text-muted-gray uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Listing Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="relative h-12 w-16 flex-shrink-0 rounded-lg overflow-hidden bg-surface-dim">
+<img alt="Skyline Heights Villa" class="h-full w-full object-cover" data-alt="A luxury contemporary villa called Skyline Heights featuring floor-to-ceiling glass windows, a sleek white exterior, and a manicured garden. The property is set against a vibrant sunset sky with hues of orange and Hive Yellow. High-contrast lighting emphasizes the architectural beauty and modern design. Professional real estate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9c9XYX1oM85_V4dAdEc8GDHc4yIDqD5eCtjJoZ4Ad1stntccMvp-hvnyxVcy-FCQLksOolouLwCOuXlz4X0YNMLUvnpvhp-pYUbpIXWDq3jxqMb3unmwxr9D_BEU6s1emLZZDsSGsv8dUmymkSlKREQQIAgsxSyMl6QCEgxV2eF_eLRCPWpt61MmBGXAx9ytoDlO5Jw70a5L_b_GI73ekbvQmxaIQ8d0A35ht1luXsSL45ZcCb6Me9kJezgiKftsofpBP5Q1MC2i-"/>
+<div class="absolute inset-0 bg-ink-black/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-ink-black">Skyline Heights Villa</p>
+<p class="font-label-xs text-label-xs text-muted-gray">Manchester, UK</p>
+</div>
+</div>
+</td>
+<td class="p-md font-label-sm text-label-sm font-bold text-primary">$185,000</td>
+<td class="p-md">
+<span class="bg-hive-yellow/20 text-on-primary-container font-label-xs text-label-xs px-sm py-[4px] rounded-full font-bold">Active</span>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-base">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs font-bold">1.2k views</span>
+<span class="font-label-xs text-label-xs text-muted-gray">15 leads</span>
+</div>
+</div>
+</td>
+<td class="p-md">
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors" title="Edit Listing">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors text-primary" title="Promote">
+<span class="material-symbols-outlined text-[20px]" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Listing Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="relative h-12 w-16 flex-shrink-0 rounded-lg overflow-hidden bg-surface-dim">
+<img alt="The Hive Apartment" class="h-full w-full object-cover" data-alt="A modern city apartment interior with high ceilings and industrial brick walls. The space is flooded with bright daylight, highlighting a minimalist living room with a Hive Yellow accent chair. High-quality professional architectural photography focused on texture and light. Clean, airy, and inviting urban living aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUm3mAmTO_YZU8BCFkExE0Z1tTqCcgXzOAy5_CFxgr4sCfJyreocCvOhdkSX0-3alIZcb2MOqlZ70d2QgtDdJKXwKWc3v4wvQxNygB12kA9I3d18Imv4KWZgxBGa5zhrKehle65NhxQNBtFiJ7roAI1upJrz3l16PidJ8OYubbikjNYDgigAjOqWdBkAhs1bwEF5XsaI4J0PEglJC4dVe51FmIEWpt1U_IDhQXqNQoLK3QuaN5kcrsrQJsKiwZzsjZEe2LWKP7MDOv"/>
+<div class="absolute inset-0 bg-ink-black/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-ink-black">The Hive Penthouse</p>
+<p class="font-label-xs text-label-xs text-muted-gray">Leeds, UK</p>
+</div>
+</div>
+</td>
+<td class="p-md font-label-sm text-label-sm font-bold text-primary">$320,000</td>
+<td class="p-md">
+<span class="bg-surface-variant text-on-surface-variant font-label-xs text-label-xs px-sm py-[4px] rounded-full font-bold">Pending</span>
+</td>
+<td class="p-md">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs font-bold">2.8k views</span>
+<span class="font-label-xs text-label-xs text-muted-gray">42 leads</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors text-primary"><span class="material-symbols-outlined text-[20px]" data-icon="rocket_launch">rocket_launch</span></button>
+</div>
+</td>
+</tr>
+<!-- Listing Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<div class="relative h-12 w-16 flex-shrink-0 rounded-lg overflow-hidden bg-surface-dim">
+<img alt="Suburban Oak Retreat" class="h-full w-full object-cover" data-alt="A beautiful suburban family home with a red brick facade and a wide front porch. The lawn is perfectly green, and a 'SOLD' sign is visible in the foreground. Bright midday lighting creates sharp shadows and high contrast. The image exudes a sense of security and successful closure, reflecting the premium Hive Realty brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZcPJwIGOaxzMFs-RHOGPgKtZzydJyDhucsneNx4VdxewNyGPXSxaXyeFKUDLH5aUo5I92PBLI1yRUneHbsBiYoeUFTMGTywLHIoFeSFriBmlLH046ne-t8Pr2XhiPOkX6AfosXltfepcalQY4mgWwgfO542zYS_eVbqqUd7GwuaSqYV_C5wkr39omxqik_80SdohdKT48IZAKKcYVwWHW2qAGgSRr2lepHZF9XVu1Rn_NZemiBiTm0yj2RrOBKAEzHQPeoRuw3m7"/>
+<div class="absolute inset-0 bg-ink-black/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-ink-black">Oak Retreat</p>
+<p class="font-label-xs text-label-xs text-muted-gray">York, UK</p>
+</div>
+</div>
+</td>
+<td class="p-md font-label-sm text-label-sm font-bold text-primary">$210,000</td>
+<td class="p-md">
+<span class="bg-impact-red/10 text-impact-red font-label-xs text-label-xs px-sm py-[4px] rounded-full font-bold">Sold</span>
+</td>
+<td class="p-md">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs font-bold">940 views</span>
+<span class="font-label-xs text-label-xs text-muted-gray">8 leads</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+<button class="p-xs hover:bg-surface-variant rounded-md transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-sm bg-surface-container-low text-center">
+<button class="text-primary font-label-sm text-label-sm font-bold hover:underline">View All 12 Listings</button>
+</div>
+</div>
+<!-- Recent Activity / Leads Sidebar -->
+<div class="space-y-md">
+<!-- Recent Activity Section -->
+<div class="bg-canvas-white rounded-xl shadow-[0_4px_12px_rgba(18,18,18,0.08)] p-md border border-surface-container-low">
+<div class="flex justify-between items-center mb-md">
+<h4 class="font-label-sm text-label-sm font-bold">Recent Leads</h4>
+<span class="material-symbols-outlined text-muted-gray cursor-pointer" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-md">
+<!-- Lead 1 -->
+<div class="flex items-start gap-sm group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0 text-on-primary-container font-bold text-label-sm">
+                                    JM
+                                </div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm font-bold group-hover:text-primary transition-colors">James Miller</p>
+<p class="font-label-xs text-label-xs text-muted-gray mb-1">Inquired about Skyline Villa</p>
+<span class="text-[10px] font-label-xs text-label-xs px-sm py-[2px] bg-surface-container rounded-full text-muted-gray">2 mins ago</span>
+</div>
+<button class="self-center p-xs hover:bg-surface-variant rounded-full"><span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span></button>
+</div>
+<!-- Lead 2 -->
+<div class="flex items-start gap-sm group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0 text-ink-black font-bold text-label-sm">
+                                    AW
+                                </div>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm font-bold group-hover:text-primary transition-colors">Alice Wong</p>
+<p class="font-label-xs text-label-xs text-muted-gray mb-1">Requested a viewing</p>
+<span class="text-[10px] font-label-xs text-label-xs px-sm py-[2px] bg-surface-container rounded-full text-muted-gray">45 mins ago</span>
+</div>
+<button class="self-center p-xs hover:bg-surface-variant rounded-full"><span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span></button>
+</div>
+<!-- Lead 3 -->
+<div class="flex items-start gap-sm group cursor-pointer">
+<img alt="Lead Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A close-up portrait of a young professional male in a vibrant, naturally lit creative office setting. He is smiling warmly at the camera. The background is softly out of focus with warm wood and Hive Yellow accents. The overall atmosphere is modern, friendly, and community-focused, matching the Hive Realty brand vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7sRZg-qb-e_qia1HccDEDh35ZBGELkG45MnpukNU2fB_LOVo-KwzOpGoArmY29wCceKJsSP0pw_kXcEk8dLziHLS2OpgwLTYrohQFbpbAWbb1-D_JXb-BUGM03G2RrRT8HHxUK4-LbVP6cQ_Mq72ATU04BNjkdoouunXQ64LkAaiqmWTIDblRu7KM9t5I1noDjXkVr9O34cCjTYxUzODhwZn0JUjh3R4eB4MDueSF_vLAPjvDMnjVQKA9ch4TpI-9gR3uO4_efWm"/>
+<div class="flex-1">
+<p class="font-label-sm text-label-sm font-bold group-hover:text-primary transition-colors">Robert Chen</p>
+<p class="font-label-xs text-label-xs text-muted-gray mb-1">Sent a custom offer</p>
+<span class="text-[10px] font-label-xs text-label-xs px-sm py-[2px] bg-surface-container rounded-full text-muted-gray">2 hours ago</span>
+</div>
+<button class="self-center p-xs hover:bg-surface-variant rounded-full"><span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span></button>
+</div>
+</div>
+<button class="w-full mt-md py-base border-2 border-surface-variant rounded-lg font-label-sm text-label-sm font-bold hover:bg-surface-variant transition-colors">
+                            View Inbox
+                        </button>
+</div>
+<!-- Market Insights Card -->
+<div class="bg-ink-black text-canvas-white rounded-xl p-md relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-label-sm text-label-sm font-bold text-hive-yellow mb-xs">Market Insights</h4>
+<p class="font-body-md text-body-md leading-snug mb-md">Manchester property values rose <span class="text-hive-yellow font-bold">3.2%</span> last month.</p>
+<button class="bg-hive-yellow text-ink-black font-label-sm text-label-sm px-md py-sm rounded-lg font-bold hover:brightness-110 active:scale-95 transition-all">
+                                Get Analysis
+                            </button>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute -bottom-10 -right-10 w-32 h-32 bg-hive-yellow/10 rounded-full blur-3xl group-hover:bg-hive-yellow/20 transition-all"></div>
+</div>
+</div>
+</div>
+<!-- Promotion Banner -->
+<div class="bg-gradient-to-r from-primary to-primary-fixed-variant rounded-2xl p-lg flex flex-col md:flex-row items-center justify-between gap-md shadow-lg">
+<div class="text-white">
+<h3 class="font-headline-md text-headline-md text-canvas-white mb-xs">Reach 10x More Buyers</h3>
+<p class="font-body-lg text-body-lg text-white/80 max-w-xl">Our premium AI-targeted ad placement puts your listings in front of the most qualified buyers across the network.</p>
+</div>
+<button class="bg-hive-yellow text-ink-black font-headline-md text-[18px] px-lg py-md rounded-xl font-bold shadow-xl hover:scale-105 active:scale-95 transition-all whitespace-nowrap">
+                    Boost All Listings
+                </button>
+</div>
+</section>
+<!-- Sticky Footer Spacer for Content -->
+<div class="h-md lg:h-lg"></div>
+</main>
+<script>
+        // Simple Micro-interaction: Update Active State (visual only for demo)
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(i => {
+                    i.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+                    i.classList.add('text-on-surface-variant', 'hover:bg-surface-variant', 'hover:text-on-surface');
+                });
+                item.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+                item.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant', 'hover:text-on-surface');
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+</body></html>
